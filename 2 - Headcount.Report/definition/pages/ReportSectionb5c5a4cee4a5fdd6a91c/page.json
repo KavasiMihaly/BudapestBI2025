@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "ReportSectionb5c5a4cee4a5fdd6a91c",
+  "displayName": "Tooltip",
+  "displayOption": "ActualSize",
+  "height": 470,
+  "width": 271,
+  "objects": {
+    "background": [
+      {
+        "properties": {}
+      }
+    ]
+  },
+  "visibility": "HiddenInViewMode",
+  "type": "Tooltip"
+}

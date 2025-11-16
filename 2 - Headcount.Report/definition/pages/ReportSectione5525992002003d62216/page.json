@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "ReportSectione5525992002003d62216",
+  "displayName": "Headcount",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "2796bca512dba90f79d3",
+      "target": "e74e8e78c7970be56003",
+      "type": "DataFilter"
+    },
+    {
+      "source": "2796bca512dba90f79d3",
+      "target": "13c0f2c231802b880d03",
+      "type": "DataFilter"
+    },
+    {
+      "source": "54a1abb1886f28ce8d9c",
+      "target": "e74e8e78c7970be56003",
+      "type": "DataFilter"
+    },
+    {
+      "source": "54a1abb1886f28ce8d9c",
+      "target": "13c0f2c231802b880d03",
+      "type": "NoFilter"
+    },
+    {
+      "source": "13c0f2c231802b880d03",
+      "target": "e74e8e78c7970be56003",
+      "type": "DataFilter"
+    },
+    {
+      "source": "13c0f2c231802b880d03",
+      "target": "54a1abb1886f28ce8d9c",
+      "type": "DataFilter"
+    }
+  ]
+}

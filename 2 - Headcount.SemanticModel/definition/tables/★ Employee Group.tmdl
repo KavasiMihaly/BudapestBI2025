@@ -1,0 +1,39 @@
+table '★ Employee Group'
+	lineageTag: a7d2f767-600f-44ff-b138-135b73ef59a0
+
+	column 'Employee Group ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 40adbf63-7a29-4cfa-bff2-aed409a1c7ca
+		summarizeBy: none
+		sourceColumn: Employee Group ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column '★ Employee Group'
+		dataType: string
+		lineageTag: 89b293b4-f363-4100-a4c8-f95f8051ff58
+		summarizeBy: none
+		sourceColumn: ★ Employee Group
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	partition '★ Employee Group-fdff5250-5e31-49a4-84d1-b9aef9a1c472' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlTSUXKtKEktykvMUYrViVYyAgp45sEEYgE=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Employee Group ID" = _t, #"Employee Group" = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Employee Group ID", Int64.Type}, {"Employee Group", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Employee Group", "★ Employee Group"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

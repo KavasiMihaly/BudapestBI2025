@@ -1,0 +1,246 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
+  "name": "4bd49e02cdb3b057453c",
+  "position": {
+    "x": 649.63440860215053,
+    "y": 228.47311827956989,
+    "z": 2000,
+    "height": 473.46236559139783,
+    "width": 613.16129032258061
+  },
+  "visual": {
+    "visualType": "keyDriversVisual",
+    "query": {
+      "queryState": {
+        "ExplainBy": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Human Resources [Fac]"
+                    }
+                  },
+                  "Property": "Generation"
+                }
+              },
+              "queryRef": "Human Resources [Fac].Generation"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "★ Position"
+                    }
+                  },
+                  "Property": "★ Position"
+                }
+              },
+              "queryRef": "★ Position.Position",
+              "displayName": "Position"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Gender"
+                    }
+                  },
+                  "Property": "Gender"
+                }
+              },
+              "queryRef": "★ Gender.Gender"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "★ Employee Country"
+                    }
+                  },
+                  "Property": "★ Nationality"
+                }
+              },
+              "queryRef": "★ Employee Country.★ Nationality",
+              "displayName": "Nationality"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Contract Position"
+                    }
+                  },
+                  "Property": "Contract Position"
+                }
+              },
+              "queryRef": "★ Contract Position.Contract Position"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "★ Contract"
+                    }
+                  },
+                  "Property": "★ Contract"
+                }
+              },
+              "queryRef": "★ Contract.Contract",
+              "displayName": "Contract"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "★ Contract Type"
+                    }
+                  },
+                  "Property": "★ Contract Type"
+                }
+              },
+              "queryRef": "★ Contract Type.Contract Type",
+              "displayName": "Contract Type"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "★ Employee Group"
+                    }
+                  },
+                  "Property": "★ Employee Group"
+                }
+              },
+              "queryRef": "★ Employee Group.Employee Group",
+              "displayName": "Employee Group"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "★ Department"
+                    }
+                  },
+                  "Property": "Position Product Group"
+                }
+              },
+              "queryRef": "★ Position Product.Position Product Group",
+              "displayName": "Department"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "★ Position Type"
+                    }
+                  },
+                  "Property": "★ Position Type"
+                }
+              },
+              "queryRef": "★ Position Type.Position Type",
+              "displayName": "Position Type"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "★ Employee Subgroup"
+                    }
+                  },
+                  "Property": "★ Employee Subgroup"
+                }
+              },
+              "queryRef": "★ Employee Subgroup.Employee Subgroup",
+              "displayName": "Employee Subgroup"
+            }
+          ]
+        },
+        "Target": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Human Resources [Fac]"
+                    }
+                  },
+                  "Property": "Atrition Status"
+                }
+              },
+              "queryRef": "Human Resources [Fac].Atrition Status"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "keyDrivers": [
+        {
+          "properties": {
+            "targetValue": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Left'''"
+                }
+              }
+            },
+            "selectedAnalysis": {
+              "expr": {
+                "Literal": {
+                  "Value": "'keyInfluencers'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "keyInfluencersVisual": [
+        {
+          "properties": {
+            "primaryColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 2,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "keepLayerOrder": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

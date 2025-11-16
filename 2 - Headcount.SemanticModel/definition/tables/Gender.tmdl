@@ -1,0 +1,40 @@
+table Gender
+	lineageTag: be9e3db7-5ee6-4d5e-b476-6d9acef7fdf0
+
+	column 'Gender ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 65ad76b9-a5fd-4c98-aef8-7288ce4b6ea5
+		summarizeBy: none
+		sourceColumn: Gender ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		lineageTag: 63fd6fc2-c82e-43d0-9cae-5a1b070109ad
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	partition Gender-56c1f9c1-b6df-447d-bbb9-fce7dc091a3d = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlTSUfJNzElVitWJVjICctxSc8HcWAA=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Gender ID" = _t, Gender = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Gender ID", Int64.Type}, {"Gender", type text}})
+				in
+				    #"Changed Type"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

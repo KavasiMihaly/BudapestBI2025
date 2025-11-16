@@ -1,0 +1,58 @@
+table '★ Department'
+	lineageTag: 89fe163d-6ebe-419c-831b-7dc09c355c7e
+
+	column 'Position Product Group'
+		dataType: string
+		lineageTag: a69155a1-8d26-4ddf-aff7-2138d9be2513
+		summarizeBy: none
+		sourceColumn: Position Product Group
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column 'Position Division/Function'
+		dataType: string
+		lineageTag: 7df50a5f-7777-4583-b8ee-caa9b3252660
+		summarizeBy: none
+		sourceColumn: Position Division/Function
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column 'Department ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 91431784-3fd4-437a-8f1d-8658b994e9c2
+		summarizeBy: none
+		sourceColumn: Department ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		dataType: string
+		lineageTag: 1588ab2a-ada2-465e-8ebf-517d24282444
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	partition '★ Department-1232f1a4-754c-4c1d-91cd-66aba059f7eb' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlTSUfLPzNFRcE8sVogpNTAwMlNwzkjNzUxOzClWCK4sLknNLQaqMTAAqXQ0VIrViVYyAjID8stTi2A6whNLgBwcqo2BTNe81KL0SoXg/JzSksz8PIQaJyOwGhMg0zlEITi1qCwzORUsa4QwwRTJBCQVSPrN8HsDSRPINc7GYE3mcG+4pwJNTwS5DKa2GF2xBZIbkPxpglBhicufMDWxAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Department ID" = _t, Department = _t, #"Position Product Group" = _t, #"Position Division/Function" = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Department ID", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

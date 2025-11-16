@@ -1,0 +1,39 @@
+table '★ Employee Subgroup'
+	lineageTag: 307b5baa-fefd-4575-a744-49445b611590
+
+	column 'Employee Subgroup ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8f70cf88-ad3b-4230-adf0-1349c222cb07
+		summarizeBy: none
+		sourceColumn: Employee Subgroup ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column '★ Employee Subgroup'
+		dataType: string
+		lineageTag: b5b02fc1-eeb6-4dc4-b5a8-a104818260d8
+		summarizeBy: none
+		sourceColumn: ★ Employee Subgroup
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	partition '★ Employee Subgroup-d0ea127a-dd5d-49fe-9d45-27d2f074e6ec' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlTSUQrPyCxJVXDOz8lJLFKK1YlWMgIKOuWUoogZA8WcE4tLE3PAXBMgN6QoMTMvNRXMNwXyPfNKUovywFwzINexoKAoNa8kMxmoIhYA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Employee Subgroup ID" = _t, #"Employee Subgroup" = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Employee Subgroup ID", Int64.Type}, {"Employee Subgroup", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Employee Subgroup", "★ Employee Subgroup"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

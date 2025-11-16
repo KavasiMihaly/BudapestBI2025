@@ -1,0 +1,41 @@
+table 'Attrition Status'
+	lineageTag: d06fff60-96d0-4e31-bd34-c87f6be2ecfd
+
+	column 'Attrition ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5d72f22b-e78e-451b-acbb-1dad3a3efda2
+		summarizeBy: none
+		sourceColumn: Attrition ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Attrition Status'
+		dataType: string
+		lineageTag: c5954a3a-eeea-42f8-aec6-62424fff1965
+		summarizeBy: none
+		sourceColumn: Attrition Status
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	partition 'Attrition Status-4c413c5e-1754-4fb7-8d7e-d5de1ad3dcf1' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlTSUQouSaxUitWJVjICcnxS00qUYmMB", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Attrition ID" = _t, #"Attrition Status" = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Attrition ID", Int64.Type}, {"Attrition Status", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Attrition Status", "Attrition Status"}})
+				in
+				    #"Renamed Columns"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

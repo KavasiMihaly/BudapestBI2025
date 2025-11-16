@@ -1,0 +1,52 @@
+table Dates
+	lineageTag: a88c437e-31ef-425e-9f9e-facb39e5c7a8
+
+	column Date
+		formatString: Short Date
+		lineageTag: 9d751dfd-1b88-484a-994d-6c2787acd0ad
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: c0f5e1f9-93f0-4dea-a6df-298cd9446c4a
+			defaultHierarchy: LocalDateTable_39f3877a-3335-408c-b7e2-0de7212ac654.'Date Hierarchy'
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month = FORMAT(Dates[Date],"mmm")
+		lineageTag: c208fb94-6555-48f2-94ec-3fa6712f52fd
+		summarizeBy: none
+		sortByColumn: 'Month #'
+
+		changedProperty = FormatString
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column 'Month #' = month(Dates[Date])
+		formatString: 0
+		lineageTag: 6f4eeb9e-c39e-44d7-9d56-228e190cad80
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year = YEAR(Dates[Date])
+		formatString: 0
+		lineageTag: a9efbeb8-6898-4479-9149-4dc3a20e67c3
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dates-75e55fd5-f122-4655-a88f-f82bd3c1d836 = calculated
+		mode: import
+		source = CALENDAR(MIN('Human Resources [Fac]'[Date]),MAX('Human Resources [Fac]'[Date]))
+
+	annotation PBI_Id = 3c4c0895cbca4b62a4af059f8daccc58
+

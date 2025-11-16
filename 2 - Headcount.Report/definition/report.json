@@ -1,0 +1,113 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.0.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY21SU11",
+      "reportVersionAtImport": {
+        "visual": "1.8.64",
+        "report": "2.0.64",
+        "page": "1.3.64"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "Bzide744932482930527.json",
+      "reportVersionAtImport": {
+        "visual": "1.8.64",
+        "report": "2.0.64",
+        "page": "1.3.64"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Middle'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY21SU11",
+          "path": "BaseThemes/CY21SU11.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "female-321929742514737065.png",
+          "path": "female-321929742514737065.png",
+          "type": "Image"
+        },
+        {
+          "name": "e716-3213242145705801955.png",
+          "path": "e716-3213242145705801955.png",
+          "type": "Image"
+        },
+        {
+          "name": "Group_19888634141672434.png",
+          "path": "Group_19888634141672434.png",
+          "type": "Image"
+        },
+        {
+          "name": "e823-3208605715490097365.png",
+          "path": "e823-3208605715490097365.png",
+          "type": "Image"
+        },
+        {
+          "name": "eb03-3216472346071537003.png",
+          "path": "eb03-3216472346071537003.png",
+          "type": "Image"
+        },
+        {
+          "name": "ed91-3221894670269548056.png",
+          "path": "ed91-3221894670269548056.png",
+          "type": "Image"
+        },
+        {
+          "name": "Bzide744932482930527.json",
+          "path": "Bzide744932482930527.json",
+          "type": "CustomTheme"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "filterPaneHiddenInEditMode": true
+  }
+}

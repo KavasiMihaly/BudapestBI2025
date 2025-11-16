@@ -1,0 +1,39 @@
+table '★ Contract Type'
+	lineageTag: 2dc35be8-0d11-41fd-8340-040a2d7bc546
+
+	column 'Contract Type ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b2d3e06e-04b2-4a35-979a-3e10749d0498
+		summarizeBy: none
+		sourceColumn: Contract Type ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column '★ Contract Type'
+		dataType: string
+		lineageTag: e0e60b48-088b-413e-92e3-d129369122b0
+		summarizeBy: none
+		sourceColumn: ★ Contract Type
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	partition '★ Contract Type-90a27d4e-9428-4ee9-bbd6-d1278c36a00e' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlTSUQpILcpNzEvNK1GK1YlWMgKK+OWXKDgWF2em56WmgAWNgYJumRWpKQohQMUKzvl5JUWJyUANsQA=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Contract Type ID" = _t, #"Contract Type" = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Contract Type ID", Int64.Type}, {"Contract Type", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Contract Type", "★ Contract Type"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

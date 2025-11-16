@@ -1,0 +1,46 @@
+table '★ Employee Country'
+	lineageTag: ab0d8a3e-dc12-4f4e-bba3-d9b6d0c4c5a6
+
+	column 'Employee Country ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 091ce26c-5d3a-456e-8714-d9251eb7c6c0
+		summarizeBy: none
+		sourceColumn: Employee Country ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column '★ Country'
+		dataType: string
+		lineageTag: 802134d4-3c94-451a-b0f9-d807352d3ace
+		summarizeBy: none
+		sourceColumn: ★ Country
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column '★ Nationality'
+		dataType: string
+		lineageTag: 670f2a9f-a11b-49ed-9f6e-8650d051dcee
+		summarizeBy: none
+		sourceColumn: ★ Nationality
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	partition '★ Employee Country-0ab4d90b-d829-411b-9724-95a8101bdb65' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("XZA7D8IgFIX/imHuIL4da6OJi0vjRDpcKxYSCobSmPrrvbw6uHDP+c7NgcAYoaQgN2M/MCXBOwmaNAUjKyQVaHhCFjlZI7jXJZ5lz61sE94guGrcyjPiLdpzN71dnjnYIajN6MSifPmWPxuX9v6WcXAWVCiedYwP/m1CakiTDzzwI/qLBd3yILhuReB06ReNMv0j1GUZ26j/jpOFr1SzCFnzAw==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Employee Country ID" = _t, #"★ Country" = _t, #"★ Nationality" = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Employee Country ID", Int64.Type}, {"★ Country", type text}, {"★ Nationality", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

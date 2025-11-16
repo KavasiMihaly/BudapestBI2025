@@ -1,0 +1,244 @@
+table 'Human Resources [Fac]'
+	lineageTag: a9e3f8ce-48d1-497c-b991-3a82392e24a6
+
+	column ID
+		dataType: int64
+		formatString: 0
+		lineageTag: bfb4294f-eb3b-4fdf-9b66-8927852887bd
+		summarizeBy: count
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		lineageTag: 0091e1d7-312e-476d-8e47-0c240b0b62a2
+		summarizeBy: none
+		sourceColumn: Date
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Company
+		dataType: string
+		lineageTag: 64b11999-000e-4403-bfc7-25c6f6f874e6
+		summarizeBy: none
+		sourceColumn: Company
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column 'Employee Country Code'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3ab4681a-ee8e-4f5e-9154-7988b5dc463e
+		summarizeBy: none
+		sourceColumn: Employee Country Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Age
+		dataType: int64
+		formatString: 0
+		lineageTag: e081a631-3f20-4c81-b5e7-582121760706
+		summarizeBy: none
+		sourceColumn: Age
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: int64
+		formatString: 0
+		lineageTag: 017ae469-3f6a-43d4-9107-a3f7bc01eeae
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column Position
+		dataType: int64
+		formatString: 0
+		lineageTag: c01a0ff7-bcd9-4e1a-b0a0-0803c6cd42dd
+		summarizeBy: none
+		sourceColumn: Position
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Position Type'
+		dataType: int64
+		formatString: 0
+		lineageTag: cd1ef8a9-b313-463a-8ed2-b4845c7e7f01
+		summarizeBy: none
+		sourceColumn: Position Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Employee Group'
+		dataType: int64
+		formatString: 0
+		lineageTag: 471259e6-070f-4b50-95aa-a4c2e707a2c2
+		summarizeBy: none
+		sourceColumn: Employee Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Employee Subgroup'
+		dataType: int64
+		formatString: 0
+		lineageTag: b50c4a55-c2e8-4daa-8c7a-77d5c32d11b4
+		summarizeBy: none
+		sourceColumn: Employee Subgroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Contract Type'
+		dataType: int64
+		formatString: 0
+		lineageTag: fd187696-3d68-4742-bb6b-5e2a37e6bbac
+		summarizeBy: none
+		sourceColumn: Contract Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Contract Position'
+		dataType: int64
+		formatString: 0
+		lineageTag: dd5b331a-c58e-4e1e-8bca-52a3ab4d611c
+		summarizeBy: none
+		sourceColumn: Contract Position
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date Hired'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 039a77df-b3f9-484f-994d-39bb0c160ff3
+		summarizeBy: none
+		sourceColumn: Date Hired
+
+		variation Variation
+			isDefault
+			relationship: d5f75c7f-d052-4883-9826-302ac88a1719
+			defaultHierarchy: LocalDateTable_93343166-87fc-4f9f-ad71-f17def7fc110.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Experience (Years)'
+		dataType: int64
+		formatString: 0
+		lineageTag: a5e162b0-0c93-4baa-8984-90b0aad2b13c
+		summarizeBy: none
+		sourceColumn: Experience (Years)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Birth Year'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5ae55807-7d82-4aa0-a66d-02794b8051a6
+		summarizeBy: none
+		sourceColumn: Birth Year
+
+		variation Variation
+			isDefault
+			relationship: 00c217b9-644d-4470-918a-85d327274c4e
+			defaultHierarchy: LocalDateTable_9b983781-7770-4cd0-ac3b-076aa9270c42.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Contract
+		dataType: int64
+		formatString: 0
+		lineageTag: 6c2208e1-22a8-4d7e-992f-f096e5e9688e
+		summarizeBy: none
+		sourceColumn: Contract
+
+		annotation SummarizationSetBy = Automatic
+
+	column Generation
+		dataType: string
+		lineageTag: bfac0e65-9110-4b10-ab9d-f411958d0238
+		summarizeBy: none
+		sourceColumn: Generation
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column 'Latest export date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 54064799-44f2-40b8-b986-26bfbdef8b4e
+		summarizeBy: none
+		sourceColumn: Latest export date
+
+		variation Variation
+			isDefault
+			relationship: 9f6efd8f-4026-433a-9d12-d8d14b0e019d
+			defaultHierarchy: LocalDateTable_c391622a-1ae0-402f-a864-ac45ba9c84fd.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Atrition Status' = RELATED('Attrition Status'[Attrition Status])
+		lineageTag: 7f46b325-03bf-4baf-b629-e7845937d535
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column Empty = ""
+		lineageTag: 21a37832-880b-4611-a7b9-a64861f80ca4
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column Department
+		dataType: int64
+		formatString: 0
+		lineageTag: 082ae5ce-2ed6-4368-997e-eabbe91143c2
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
+	column Attrition
+		dataType: int64
+		formatString: 0
+		lineageTag: 06080ec2-0e12-4472-b1d7-7c988ed30c67
+		summarizeBy: none
+		sourceColumn: Attrition
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Human Resources [Fac]-c71c27e6-923d-437b-b0e3-a89c119a7094' = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\mimyersm\OneDrive - Microsoft\Demo Factory\Commercial\HR Headcount\Human Resources.xlsx"), null, true),
+				    HR_Sheet = Source{[Item="HR",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(HR_Sheet, [PromoteAllScalars=true]),
+				    #"Removed Columns" = Table.RemoveColumns(#"Promoted Headers",{"001", "002", "003", "004", "005", "006", "007", "008", "009", "010", "011", "012", "013", "014", "015", "016 Age", "016 Gender", "016 Contract", "016 Contract Position", "016 Employee Group", "016 Country", "016 Contract Type", "016 Employee Subgroup", "016 Experience (years)", "016"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Removed Columns",{{"ID", Int64.Type}, {"Department", Int64.Type}, {"Employee Country code", Int64.Type}, {"Age", Int64.Type}, {"Gender", Int64.Type}, {"Position", Int64.Type}, {"Position Type", Int64.Type}, {"Contract Type", Int64.Type}, {"Employee Group", Int64.Type}, {"Employee Subgroup", Int64.Type}, {"Contract Position", Int64.Type}, {"ABB Experience (years)", Int64.Type}, {"Contract", Int64.Type}, {"Attrition", Int64.Type}, {"Date hired", type date}, {"Birth year (Calculated)", type date}, {"Date", type date}, {"Company", type text}, {"Generation", type text}, {"Latest export date", type date}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Birth year (Calculated)", "Birth Year"}, {"ABB Experience (years)", "Experience (Years)"}, {"Date hired", "Date Hired"}, {"Employee Country code", "Employee Country Code"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

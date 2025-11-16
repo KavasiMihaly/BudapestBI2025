@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
+  "name": "6183706e84c405000348",
+  "position": {
+    "x": 18,
+    "y": 148,
+    "z": 5000,
+    "height": 59.845659163987136,
+    "width": 923.04501607717043,
+    "tabOrder": 3000
+  },
+  "visualGroup": {
+    "displayName": "Slicers",
+    "groupMode": "ScaleMode"
+  }
+}

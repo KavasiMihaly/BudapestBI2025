@@ -1,0 +1,225 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 20,
+        "y": 37
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 556,
+            "y": 211
+          },
+          "nodeIndex": "Human Resources [Fac]",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 110.39999999999998,
+            "y": 0
+          },
+          "nodeIndex": "★ Employee Country",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 1580.4,
+            "y": 0
+          },
+          "nodeIndex": "KPI",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 106.40000000000009,
+            "y": 205
+          },
+          "nodeIndex": "★ Contract",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 14
+        },
+        {
+          "location": {
+            "x": 106.30000000000018,
+            "y": 386
+          },
+          "nodeIndex": "★ Contract Type",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 558.30000000000018,
+            "y": 813
+          },
+          "nodeIndex": "★ Employee Group",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 88.300000000000182,
+            "y": 909
+          },
+          "nodeIndex": "★ Employee Subgroup",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 1046.3000000000002,
+            "y": 844
+          },
+          "nodeIndex": "★ Position",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 97.199999999999818,
+            "y": 748
+          },
+          "nodeIndex": "★ Position Type",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 12
+        },
+        {
+          "location": {
+            "x": 1049.6000000000004,
+            "y": 241
+          },
+          "nodeIndex": "Age",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 13
+        },
+        {
+          "location": {
+            "x": 724.59992675781245,
+            "y": 0
+          },
+          "nodeIndex": "Attrition",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 398.59999999999991,
+            "y": 975
+          },
+          "nodeIndex": "Dates",
+          "size": {
+            "height": 124,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1944.2,
+            "y": 0
+          },
+          "nodeIndex": "Metric",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1044.4,
+            "y": 677
+          },
+          "nodeIndex": "Attrition Status",
+          "size": {
+            "height": 130,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 105.30000000000018,
+            "y": 563
+          },
+          "nodeIndex": "Contract Position",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1044.3000000000002,
+            "y": 63
+          },
+          "nodeIndex": "Gender",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1045.1999999999998,
+            "y": 447
+          },
+          "nodeIndex": "★ Department",
+          "size": {
+            "height": 179,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

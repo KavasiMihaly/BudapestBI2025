@@ -1,0 +1,39 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-CA
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["KPI","Human Resources [Fac]","★ Employee Country","Gender","★ Position Type","★ Employee Group","★ Employee Subgroup","★ Contract Type","Contract Position","Attrition Status","★ Contract","★ Position","★ Department","Age","Attrition","Metric"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'Human Resources [Fac]'
+ref table DateTableTemplate_b6a118ca-3c70-41a6-a996-073d0b365065
+ref table LocalDateTable_93343166-87fc-4f9f-ad71-f17def7fc110
+ref table LocalDateTable_9b983781-7770-4cd0-ac3b-076aa9270c42
+ref table '★ Employee Country'
+ref table KPI
+ref table LocalDateTable_c391622a-1ae0-402f-a864-ac45ba9c84fd
+ref table Gender
+ref table '★ Position Type'
+ref table '★ Employee Group'
+ref table '★ Employee Subgroup'
+ref table '★ Contract Type'
+ref table 'Contract Position'
+ref table 'Attrition Status'
+ref table '★ Contract'
+ref table '★ Position'
+ref table '★ Department'
+ref table Age
+ref table Attrition
+ref table Dates
+ref table Metric
+ref table LocalDateTable_39f3877a-3335-408c-b7e2-0de7212ac654
+
+ref cultureInfo en-US
+

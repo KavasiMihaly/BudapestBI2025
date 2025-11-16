@@ -1,0 +1,50 @@
+table Attrition
+	lineageTag: fd3f96c0-4d4a-4ea6-8681-38af6597a3d2
+
+	column 'Experience (Years)'
+		dataType: int64
+		formatString: 0
+		lineageTag: fcd365ce-9fd1-4bb5-885d-d77ac44b7941
+		summarizeBy: none
+		sourceColumn: Experience (Years)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Attrition Group'
+		dataType: string
+		lineageTag: bb28055b-7892-411c-86d4-33357f403a71
+		summarizeBy: none
+		sourceColumn: Attrition Group
+		sortByColumn: 'Attrition Group Sort'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column 'Attrition Group Sort'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: eaa57e45-b33f-4b7a-8745-a1f783932b94
+		summarizeBy: none
+		sourceColumn: Attrition Group Sort
+
+		changedProperty = SortByColumn
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Attrition-8d960b7d-e04b-49c0-8113-f1384087c625 = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("bdE7DgMhDATQu1Avkj98z0K2WuUIuX8wKEU8NNb4NWPJYwQKV3h9iPTRmTjc15gTTQ5mSWOeU9ae3J7dXmYqka1SF1QPzUP3sOK/2LnMka0obRIkRUpIGcmu5hLFGvOmitSQOtCKjux6oSjWWDYJkiIlpIxUfn97L61b61HbUftJlUDvLw==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Experience (Years)" = _t, #"Attrition Group" = _t, #"Attrition Group Sort" = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Experience (Years)", Int64.Type}, {"Attrition Group", type text}, {"Attrition Group Sort", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

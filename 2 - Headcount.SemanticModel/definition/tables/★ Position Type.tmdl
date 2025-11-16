@@ -1,0 +1,39 @@
+table '★ Position Type'
+	lineageTag: 24fd01ea-181c-4c30-9d61-9e3e0bae5b08
+
+	column 'Position Type ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8b293dc5-dd30-4d9c-b370-fbfedaac7bdb
+		summarizeBy: none
+		sourceColumn: Position Type ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column '★ Position Type'
+		dataType: string
+		lineageTag: af9acaeb-b570-4053-8d4c-57e8d873e669
+		summarizeBy: none
+		sourceColumn: ★ Position Type
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	partition '★ Position Type-cd80e836-d4fc-43d1-8558-f9e82ed0e7ef' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlTSUfLJT07MUYrViVYyAvLcc/KTQNxYAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Position Type ID" = _t, #"Position Type" = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Position Type ID", Int64.Type}, {"Position Type", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Position Type", "★ Position Type"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

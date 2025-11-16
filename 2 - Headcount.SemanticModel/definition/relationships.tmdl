@@ -1,0 +1,76 @@
+relationship d5f75c7f-d052-4883-9826-302ac88a1719
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Human Resources [Fac]'.'Date Hired'
+	toColumn: LocalDateTable_93343166-87fc-4f9f-ad71-f17def7fc110.Date
+
+relationship 00c217b9-644d-4470-918a-85d327274c4e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Human Resources [Fac]'.'Birth Year'
+	toColumn: LocalDateTable_9b983781-7770-4cd0-ac3b-076aa9270c42.Date
+
+relationship e4ecf80d-abd7-4a77-9aa1-a2a436f30248
+	fromColumn: 'Human Resources [Fac]'.'Employee Country Code'
+	toColumn: '★ Employee Country'.'Employee Country ID'
+
+relationship 9f6efd8f-4026-433a-9d12-d8d14b0e019d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Human Resources [Fac]'.'Latest export date'
+	toColumn: LocalDateTable_c391622a-1ae0-402f-a864-ac45ba9c84fd.Date
+
+relationship 7829b7a5-a1f2-42a4-9c0f-0f2759ff5cbf
+	fromColumn: 'Human Resources [Fac]'.Gender
+	toColumn: Gender.'Gender ID'
+
+relationship 11e65ee6-1b73-438b-a94f-b7f43fe2bb0f
+	fromColumn: 'Human Resources [Fac]'.'Position Type'
+	toColumn: '★ Position Type'.'Position Type ID'
+
+relationship 8832bf17-8124-40bc-9e5d-76403cad7c41
+	fromColumn: 'Human Resources [Fac]'.'Employee Group'
+	toColumn: '★ Employee Group'.'Employee Group ID'
+
+relationship 5278959c-e602-46da-80ca-b2a28e5aa3a9
+	fromColumn: 'Human Resources [Fac]'.'Employee Subgroup'
+	toColumn: '★ Employee Subgroup'.'Employee Subgroup ID'
+
+relationship da477f04-a4bc-47a2-b979-4de1cb8e9042
+	fromColumn: 'Human Resources [Fac]'.'Contract Type'
+	toColumn: '★ Contract Type'.'Contract Type ID'
+
+relationship 3f756b63-1c58-42f5-a33d-52df41ef90b6
+	fromColumn: 'Human Resources [Fac]'.'Contract Position'
+	toColumn: 'Contract Position'.'Contract Position ID'
+
+relationship cadd26f1-30a3-43a5-b653-c0bc38037a29
+	fromColumn: 'Human Resources [Fac]'.Contract
+	toColumn: '★ Contract'.'Contract ID'
+
+relationship e66d235e-3f43-4158-a19c-e65ff63291a8
+	fromColumn: 'Human Resources [Fac]'.Age
+	toColumn: Age.Age
+
+relationship c9005375-edc8-4143-9a7b-ec380edad863
+	fromColumn: 'Human Resources [Fac]'.Position
+	toColumn: '★ Position'.'Position ID'
+
+relationship f69c8e36-1f70-40ef-ab01-803ec371cdbe
+	fromColumn: 'Human Resources [Fac]'.'Experience (Years)'
+	toColumn: Attrition.'Experience (Years)'
+
+relationship c0f5e1f9-93f0-4dea-a6df-298cd9446c4a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Dates.Date
+	toColumn: LocalDateTable_39f3877a-3335-408c-b7e2-0de7212ac654.Date
+
+relationship 3e80e982-e40f-4195-8477-e801a05a5a19
+	fromColumn: 'Human Resources [Fac]'.Date
+	toColumn: Dates.Date
+
+relationship 7601ff0d-8c95-423d-9e2f-b1b5feeeceee
+	fromColumn: 'Human Resources [Fac]'.Attrition
+	toColumn: 'Attrition Status'.'Attrition ID'
+
+relationship c7018944-e43b-4441-b633-fc6ccee73712
+	fromColumn: 'Human Resources [Fac]'.Department
+	toColumn: '★ Department'.'Department ID'
+

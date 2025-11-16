@@ -1,0 +1,50 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "ReportSectionf00dbe00d99c707ec779",
+  "displayName": "Trends",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "83209317c5ff50717e9d",
+      "target": "deb099f5e03a9f5ed3b2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bec15bfee2c3150e9c15",
+      "target": "deb099f5e03a9f5ed3b2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "83209317c5ff50717e9d",
+      "target": "bec15bfee2c3150e9c15",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bec15bfee2c3150e9c15",
+      "target": "83209317c5ff50717e9d",
+      "type": "NoFilter"
+    },
+    {
+      "source": "83209317c5ff50717e9d",
+      "target": "2989e5be4c3e387d7d95",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bec15bfee2c3150e9c15",
+      "target": "2989e5be4c3e387d7d95",
+      "type": "NoFilter"
+    },
+    {
+      "source": "deb099f5e03a9f5ed3b2",
+      "target": "f2f3989b4635b2c673c3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "2989e5be4c3e387d7d95",
+      "target": "f2f3989b4635b2c673c3",
+      "type": "NoFilter"
+    }
+  ]
+}

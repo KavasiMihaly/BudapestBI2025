@@ -1,0 +1,101 @@
+table '★ Position'
+	lineageTag: c2597a06-4280-420e-87a3-22dce775280f
+
+	column 'Position ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2e5db81b-002f-4333-a561-ce986d80ff93
+		summarizeBy: none
+		sourceColumn: Position ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column '★ Position'
+		dataType: string
+		lineageTag: c64c7685-0310-46d7-bef8-c33ae4e8caf7
+		summarizeBy: none
+		sourceColumn: ★ Position
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column '★ Functional Area'
+		dataType: string
+		lineageTag: 884d325d-ccfc-4386-b810-8289bbd67d72
+		summarizeBy: none
+		sourceColumn: ★ Functional Area
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column '★ Job Family'
+		dataType: string
+		lineageTag: af66bf68-6fc8-419a-92b8-d25ea024a7d5
+		summarizeBy: none
+		sourceColumn: ★ Job Family
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column Job
+		dataType: int64
+		formatString: 0
+		lineageTag: 2a4b1a8d-737e-44ae-b2f7-96f2076677f3
+		summarizeBy: none
+		sourceColumn: Job
+
+		annotation SummarizationSetBy = Automatic
+
+	column '★ Job Name'
+		dataType: string
+		lineageTag: 69a8fe61-e309-4291-84a2-a404f98cbf8d
+		summarizeBy: none
+		sourceColumn: ★ Job Name
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column '★ Job Code'
+		dataType: string
+		isHidden
+		lineageTag: 07a1bca9-f350-4bbe-abf1-946ded398124
+		summarizeBy: none
+		sourceColumn: ★ Job Code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column '★ Local Position Name'
+		dataType: string
+		lineageTag: 7d2f2403-3f69-4499-8ce3-d0f20b1d404c
+		summarizeBy: none
+		sourceColumn: ★ Local Position Name
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	partition '★ Position-0928acea-ae4d-44fe-aad9-d3e04286736a' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("rZPNCsIwEIRfJeTcQ/zHu4IHRcFLoHoIdYmrdSuxFR/f6Kq0sRaEXndmv5nDbhzLjozkGggzJ1YuO0CSi4UhY8F5YUoWCcAhWbEplOoOP6bpDZIix4y8rbp4Asr9cKyUaoRr1mdo92IOV0jlNoplt8R7x//fpGR/VfnB1awsz+DMg2G4Ra/knoPZtVqlCa5ZDvv0nytICZ5NKiZwQUvtlPlJ1qyFTQZ+1mZ+wNM8CVOHzNgVlQtaGHeE3LMisTYpXCJR9bwusXb4yK6nahbCCqOvQ3fP63ZXTKDpCeoXNQuVlO0d", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Position ID" = _t, Position = _t, #"Functional Area" = _t, #"Job Family" = _t, Job = _t, #"Job Name" = _t, #"Job Code" = _t, #"Local Position Name" = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Position ID", Int64.Type}, {"Position", type text}, {"Functional Area", type text}, {"Job Family", type text}, {"Job", Int64.Type}, {"Job Name", type text}, {"Job Code", type text}, {"Local Position Name", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Position", "★ Position"}, {"Functional Area", "★ Functional Area"}, {"Job Family", "★ Job Family"}, {"Job Name", "★ Job Name"}, {"Job Code", "★ Job Code"}, {"Local Position Name", "★ Local Position Name"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

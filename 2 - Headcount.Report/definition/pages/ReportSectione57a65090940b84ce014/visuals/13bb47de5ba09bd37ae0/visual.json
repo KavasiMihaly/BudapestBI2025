@@ -1,0 +1,32 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
+  "name": "13bb47de5ba09bd37ae0",
+  "position": {
+    "x": 0,
+    "y": 17.68714014760921,
+    "z": 0,
+    "height": 684.05096333775828,
+    "width": 1243.1625752829564,
+    "tabOrder": -1
+  },
+  "visualGroup": {
+    "displayName": "Horizontal Guide",
+    "groupMode": "ScaleMode",
+    "objects": {
+      "background": [
+        {
+          "properties": {
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "parentGroupName": "34c5e8deb1300a36a00b"
+}

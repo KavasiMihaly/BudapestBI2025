@@ -1,0 +1,38 @@
+table 'Contract Position'
+	lineageTag: 628834c5-31c5-4992-a7bd-cf525f632ea9
+
+	column 'Contract Position ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2affc8bc-9d1f-4c2e-bf92-8b9e8dc36c71
+		summarizeBy: none
+		sourceColumn: Contract Position ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Contract Position'
+		dataType: string
+		lineageTag: 54299641-1612-49a4-86a2-0c0b67164362
+		summarizeBy: none
+		sourceColumn: Contract Position
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	partition 'Contract Position-781456a1-5eaa-4c9e-b630-5d628fde66c2' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlTSUXIrzcnRLcnMTVWK1YlWMgKKBCQWlUBFYgE=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Contract Position ID" = _t, #"Contract Position" = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Contract Position ID", Int64.Type}, {"Contract Position", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

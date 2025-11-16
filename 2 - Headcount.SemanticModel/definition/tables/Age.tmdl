@@ -1,0 +1,48 @@
+table Age
+	lineageTag: bd15ffc0-3da9-4188-be47-a27974e09f7a
+
+	column Age
+		dataType: int64
+		formatString: 0
+		lineageTag: 7691ae80-4fcc-4fbe-9d8a-4b136b29c933
+		summarizeBy: none
+		sourceColumn: Age
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Age Group'
+		dataType: string
+		lineageTag: 17c9a068-8b4f-4395-b529-e0e77e57ccc4
+		summarizeBy: none
+		sourceColumn: Age Group
+		sortByColumn: 'Age Group Sort'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column 'Age Group Sort'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d38f9497-818e-4b7c-a77f-2fdd78f85c90
+		summarizeBy: none
+		sourceColumn: Age Group Sort
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Age-6c5f819e-7180-4d3b-b116-733b07a44d58 = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("bdO7DcMwDEXRXVRbgEmK+sySuAoyQvaPFSKFcNVdHDav4eORpKcjPT/naS+VOyVdx61jp3pudaZKtnnVICUZqZCcVEmN1EkDFLnSXG+SyyQLUpKRCslJldRInTRAkSvN9UWyTypBSjJSITmpkhqpkwYocqW53iXXSR6kJCMVkpMqqZE6aYAiV5L/N7x/WkN1q7bVslWHXl8=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Age = _t, #"Age Group" = _t, #"Age Group Sort" = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Age", Int64.Type}, {"Age Group", type text}, {"Age Group Sort", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

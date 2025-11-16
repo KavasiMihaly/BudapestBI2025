@@ -1,0 +1,198 @@
+table KPI
+	lineageTag: ab78aaf5-1aa1-486b-9d65-7e19ebef59ee
+
+	measure 'Number of Female for Latest SAP Export in scope' =
+			
+			var LastExportDate = LASTDATE('Human Resources [Fac]'[Date])
+			RETURN
+			CALCULATE(
+				DISTINCTCOUNT('Human Resources [Fac]'[ID]),
+				FILTER('Human Resources [Fac]',
+					'Human Resources [Fac]'[Gender] = 2 &&'Human Resources [Fac]'[Date] = LastExportDate)
+			)
+		formatString: 0
+		lineageTag: 3247116a-889c-4013-b774-56fd9f680c72
+
+	measure 'Number of distinct Workforce for Latest SAP Export in scope' =
+			
+			var LastExportDate = LASTDATE('Human Resources [Fac]'[Date])
+			RETURN
+			CALCULATE(
+			    DISTINCTCOUNT('Human Resources [Fac]'[ID]),
+			    FILTER('Human Resources [Fac]',
+			    'Human Resources [Fac]'[Date] = LastExportDate)
+			)
+		formatString: 0
+		lineageTag: 0a6a3151-1152-4f47-8c6b-53e11861a122
+
+	measure 'Ratio of Female over Total Workfoce' = DIVIDE([Number of Female for Latest SAP Export in scope],[Number of distinct Workforce for Latest SAP Export in scope],0)
+		formatString: 0%;-0%;0%
+		lineageTag: 8bb193ed-45db-4ab8-84ae-c2ea1d2c54eb
+
+		changedProperty = FormatString
+
+	measure 'Average age' =
+			
+			var LastExportDate = LASTDATE('Human Resources [Fac]'[Date])
+			RETURN
+			CALCULATE(
+				AVERAGEX('Human Resources [Fac]','Human Resources [Fac]'[Age]),
+				FILTER('Human Resources [Fac]',
+					'Human Resources [Fac]'[Date] = LastExportDate)
+			)
+		formatString: 0
+		lineageTag: f8781cd3-57e1-4395-b322-355415fa6066
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Capacity by FTE' =
+			
+			var LastExportDate = LASTDATE('Human Resources [Fac]'[Date])
+			Return
+			CALCULATE(
+			        SUM('Human Resources [Fac]'[Contract Position]),
+			        FILTER('Human Resources [Fac]',
+			            'Human Resources [Fac]'[Date] = LastExportDate)
+			)
+		formatString: 0
+		lineageTag: 96016cde-8e20-4917-beb2-d610afe7c73f
+
+	measure 'HR Workforce' = DISTINCTCOUNT('Human Resources [Fac]'[ID])
+		formatString: 0
+		lineageTag: 712b74e1-f06a-4245-9cbd-ada784159e8a
+
+	measure KPI05 = CONCATENATE(FORMAT(CALCULATE([HR Workforce],'Human Resources [Fac]'[Contract Position]),"#,###")," Full-time")
+		lineageTag: ae1c2faf-d3e4-4b0e-a543-074344532237
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	measure 'Female %' = CALCULATE([Headcount],'Human Resources [Fac]'[Gender]=2)
+		formatString: #,0
+		lineageTag: d73d712c-b553-480b-af6f-0656dec376fa
+
+		changedProperty = FormatString
+
+	measure 'Number of WF in first and last SAP export' = ```
+			
+			var
+			FirstExportDate = FIRSTDATE('Human Resources [Fac]'[Date])
+			var
+			LatestExportDate = LASTDATE('Human Resources [Fac]'[Date])
+			RETURN
+			CALCULATE(
+			    DISTINCTCOUNT('Human Resources [Fac]'[ID]),
+			    FILTER('Human Resources [Fac]', 
+			    'Human Resources [Fac]'[Date] = FirstExportDate),
+			    'Human Resources [Fac]', 'Human Resources [Fac]'[Latest export date] >= LatestExportDate)
+			```
+		formatString: 0
+		lineageTag: bcb17233-2341-4039-860d-9e7838048904
+
+	measure Headcount = COUNT('Human Resources [Fac]'[ID])
+		formatString: #,0
+		lineageTag: 01d24a48-df5b-4843-b3a5-e0abe00bfe43
+
+		changedProperty = FormatString
+
+	measure 'New Employees' = CALCULATE([Headcount], LASTDATE('Human Resources [Fac]'[Date]))
+		formatString: #,0
+		lineageTag: 1bb700ab-e493-45fa-8d09-333ecc240601
+
+		changedProperty = FormatString
+
+	measure FTE = CONCATENATE(MAX('Contract Position'[Contract Position]), " Employees")
+		lineageTag: b5e1e9c1-2b07-4e3e-989b-1ed60bd893b0
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	measure 'Average Age High Level' = CALCULATE([Average age],'Human Resources [Fac]'[Contract]=2)
+		formatString: 0
+		lineageTag: ab4bc985-add7-4fbe-817b-9f2883205e8c
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Average Tenure' = AVERAGE('Human Resources [Fac]'[Experience (Years)])
+		formatString: 0
+		lineageTag: 07b8101c-373f-47e3-953c-d757dfa5fdda
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Tenure Goal' = 12
+		formatString: 0
+		lineageTag: 0e2cd7c7-be1d-4c75-a336-47d2192bdbcc
+
+	measure 'Attrition Goal' = .10
+		formatString: 0%;-0%;0%
+		lineageTag: 587bba8b-de2b-4cbc-9328-cb57d1eda4b4
+
+		changedProperty = FormatString
+
+	measure 'Attrition Rate' =
+			
+			divide(CALCULATE([Headcount],'Human Resources [Fac]'[Attrition]=2),[Headcount],0)
+		formatString: 0%;-0%;0%
+		lineageTag: b437fa77-187a-4317-b0b8-ef156ef74243
+
+		changedProperty = FormatString
+
+	measure 'YTD Headcount' =
+			
+			TOTALYTD(COUNTROWS('Human Resources [Fac]'),'Dates'[Date])
+		formatString: #,0
+		lineageTag: 80d7ebc8-37af-4020-a55c-bf665a4a9cca
+
+		changedProperty = FormatString
+
+	measure 'Ongoing & YTD' =
+			
+			IF(MAX(Metric[Sort])=1,[Headcount],[YTD Headcount])
+		formatString: 0
+		lineageTag: 88a49ebb-2d95-431d-8938-51bce963184d
+
+	measure 'Male %' = CALCULATE([Headcount],'Human Resources [Fac]'[Gender]=1)
+		formatString: #,0
+		lineageTag: da59fd1e-0b7e-4d12-9cbc-b8948bca7228
+
+		changedProperty = FormatString
+
+	measure 'Ratio of Male over Total Workfoce' = DIVIDE([Number of Male for Latest SAP Export in scope],[Number of distinct Workforce for Latest SAP Export in scope],0)
+		formatString: 0%;-0%;0%
+		lineageTag: 9a852efd-91a7-45fd-98a9-6b4f55952e2d
+
+		changedProperty = FormatString
+
+	measure 'Number of Male for Latest SAP Export in scope' =
+			
+			var LastExportDate = LASTDATE('Human Resources [Fac]'[Date])
+			RETURN
+			CALCULATE(
+				DISTINCTCOUNT('Human Resources [Fac]'[ID]),
+				FILTER('Human Resources [Fac]',
+					'Human Resources [Fac]'[Gender] = 1 &&'Human Resources [Fac]'[Date] = LastExportDate)
+			)
+		formatString: 0
+		lineageTag: c8116b96-e5ed-4e3e-b067-b26cec20bf6f
+
+	measure ColorTransparent = "#84B8FF30"
+		lineageTag: c66d8957-d614-435f-abef-35b37e7b4d67
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	partition KPI-774a11eb-a77b-4534-b06c-03fbd1f2ab8e = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [KPI = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"KPI", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"KPI"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

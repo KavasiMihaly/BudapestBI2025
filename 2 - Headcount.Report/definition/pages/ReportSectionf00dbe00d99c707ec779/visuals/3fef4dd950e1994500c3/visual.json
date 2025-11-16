@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
+  "name": "3fef4dd950e1994500c3",
+  "position": {
+    "x": 20,
+    "y": 227.09677419354838,
+    "z": 4000,
+    "height": 474.09067419621215,
+    "width": 616.74023769100177,
+    "tabOrder": 2000
+  },
+  "visualGroup": {
+    "displayName": "Bookmars Chart 1",
+    "groupMode": "ScaleMode"
+  }
+}

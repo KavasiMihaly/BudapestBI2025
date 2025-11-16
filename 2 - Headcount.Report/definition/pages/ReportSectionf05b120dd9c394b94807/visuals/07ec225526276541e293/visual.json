@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
+  "name": "07ec225526276541e293",
+  "position": {
+    "x": 18.999911644345239,
+    "y": 0,
+    "z": 1000,
+    "height": 720.21563342318052,
+    "width": 1205.3711026521964,
+    "tabOrder": -1001
+  },
+  "visualGroup": {
+    "displayName": "Vertical Guide",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "645aa3cc9b7716dcee28"
+}
